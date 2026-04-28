@@ -12,6 +12,8 @@ public class MarkdownRendererOptions
     /// </summary>
     public bool Debug { get; set; }
 
+    public bool BoldHeaders { get; set; } = true;
+
     public TextHorizontalAlignment ParagraphAlignment { get; set; } = TextHorizontalAlignment.Left;
 
     public Color LinkTextColor { get; set; } = Colors.Blue.Medium;
@@ -24,6 +26,10 @@ public class MarkdownRendererOptions
     public string CodeFont { get; set; } = Fonts.CourierNew;
     public Color CodeBlockBackground { get; set; } = Colors.Grey.Lighten4;
     public Color CodeInlineBackground { get; set; } = Colors.Grey.Lighten3;
+
+    public Color CodeBlockBorderColor { get; set; } = Colors.Transparent;
+    public int CodeBlockBorderThickness { get; set; }
+    public int CodeBlockPadding { get; set; } = 5;
 
     public string TaskListCheckedGlyph { get; set; } = "☑";
     public string TaskListUncheckedGlyph { get; set; } = "☐";

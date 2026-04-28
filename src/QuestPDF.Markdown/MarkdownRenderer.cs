@@ -83,6 +83,11 @@ internal sealed class MarkdownRenderer : IComponent
         if (block.Count == 0)
             return pdf;
 
+        if (block is ShowEntireBlock)
+        {
+            pdf = pdf.ShowEntire();
+        }
+
         pdf.Column(col =>
         {
             foreach (var item in block)
@@ -282,7 +287,7 @@ internal sealed class MarkdownRenderer : IComponent
         _textProperties.TextStyles.Push(t =>
             t.FontColor(_options.HeadingTextColor)
                 .FontSize(Math.Max(0, _options.CalculateHeadingSize(block.Level)))
-                .Bold()
+                .MaybeBold(_options.BoldHeaders)
         );
 
         Render(block as LeafBlock, pdf);
@@ -306,7 +311,11 @@ internal sealed class MarkdownRenderer : IComponent
         // Push any styles that should be applied to the entire block on the stack
         _textProperties.TextStyles.Push(t => t.FontFamily(_options.CodeFont));
 
-        pdf = pdf.Background(_options.CodeBlockBackground).Padding(5);
+        pdf = pdf
+            .Background(_options.CodeBlockBackground)
+            .BorderColor(_options.CodeBlockBorderColor)
+            .Border(_options.CodeBlockBorderThickness)
+            .Padding(_options.CodeBlockPadding);
         pdf = Render(block as LeafBlock, pdf);
 
         // Pop any styles that were applied to the entire block off the stack

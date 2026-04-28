@@ -67,4 +67,9 @@ public static class MarkdownExtensions
 
         return span;
     }
+
+    internal static TextSpanDescriptor MaybeBold(this TextSpanDescriptor span, bool bold)
+    {
+        return bold ? span.Bold() : span;
+    }
 }

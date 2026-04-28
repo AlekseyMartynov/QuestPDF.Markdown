@@ -28,6 +28,11 @@ public class ParsedMarkdownDocument
 
     private static readonly HttpClient HttpClient = new();
 
+    private ParsedMarkdownDocument(MarkdownDocument document)
+    {
+        _document = document;
+    }
+
     private ParsedMarkdownDocument(string markdownText)
     {
         var pipeline = new MarkdownPipelineBuilder()
@@ -154,4 +159,6 @@ public class ParsedMarkdownDocument
     /// <param name="markdownText">The markdown text</param>
     /// <returns>An instance of ParsesMarkdownDocument</returns>
     public static ParsedMarkdownDocument FromText(string markdownText) => new(markdownText);
+
+    public static ParsedMarkdownDocument FromMarkdownDocument(MarkdownDocument document) => new(document);
 }
